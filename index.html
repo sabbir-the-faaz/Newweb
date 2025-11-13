@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MD. SABBIR RAHMAN AKASH | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com?plugins=typography,aspect-ratio"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style type="text/tailwindcss">
+      @layer base {
+        html {
+          font-family: 'Lato', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6 {
+          font-family: 'Montserrat', sans-serif;
+          font-weight: 700;
+          color: theme('colors.text-heading');
+        }
+        body {
+          background-color: theme('colors.background');
+          background-image: linear-gradient(to bottom right, theme('colors.zinc.900'), #101014);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+          width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+          background: theme('colors.surface');
+        }
+        ::-webkit-scrollbar-thumb {
+          background-color: theme('colors.primary.dark');
+          border-radius: 10px;
+          border: 2px solid theme('colors.surface');
+        }
+        ::-webkit-scrollbar-thumb:hover {
+          background-color: theme('colors.primary.DEFAULT');
+        }
+        .prose {
+            --tw-prose-body: theme('colors.text-base');
+            --tw-prose-headings: theme('colors.text-heading');
+            --tw-prose-lead: theme('colors.secondary');
+            --tw-prose-links: theme('colors.primary');
+            --tw-prose-bold: theme('colors.text-heading');
+            --tw-prose-counters: theme('colors.secondary');
+            --tw-prose-bullets: theme('colors.secondary');
+            --tw-prose-hr: theme('colors.zinc.700');
+            --tw-prose-quotes: theme('colors.text-heading');
+            --tw-prose-quote-borders: theme('colors.primary');
+            --tw-prose-captions: theme('colors.secondary');
+            --tw-prose-code: theme('colors.primary.light');
+            --tw-prose-pre-code: theme('colors.zinc.300');
+            --tw-prose-pre-bg: theme('colors.zinc.800');
+        }
+      }
+    </style>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: {
+                DEFAULT: '#34d399', // emerald-400
+                light: '#6ee7b7', // emerald-300
+                dark: '#059669',  // emerald-600
+              },
+              secondary: '#a1a1aa', // zinc-400
+              'text-base': '#d4d4d8',   // zinc-300
+              'text-heading': '#f4f4f5', // zinc-100
+              'background': '#18181b', // zinc-900
+              'surface': '#27272a',    // zinc-800
+              'accent': '#f59e0b',
+            },
+            typography: ({ theme }) => ({
+                DEFAULT: {
+                    css: {
+                        color: theme('colors.text-base'),
+                        a: {
+                            color: theme('colors.primary.DEFAULT'),
+                            '&:hover': {
+                                color: theme('colors.primary.dark'),
+                            },
+                        },
+                        'h1, h2, h3, h4, h5, h6': {
+                           color: theme('colors.text-heading'),
+                        },
+                         ul: {
+                            '> li::before': {
+                                'background-color': theme('colors.secondary'),
+                            },
+                        },
+                    },
+                },
+            }),
+          }
+        }
+      }
+    </script>
+    <script src="https://unpkg.com/@babel/standalone@7.24.7/babel.min.js"></script>
+    <script type="importmap">
+    {
+      "imports": {
+        "react/": "https://aistudiocdn.com/react@^19.2.0/",
+        "react": "https://aistudiocdn.com/react@^19.2.0",
+        "react-router-dom": "https://aistudiocdn.com/react-router-dom@^7.9.5",
+        "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+        "lucide-react": "https://aistudiocdn.com/lucide-react@^0.553.0",
+        "framer-motion": "https://aistudiocdn.com/framer-motion@^11.5.1"
+      }
+    }
+    </script>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="text/babel" data-type="module" src="index.tsx"></script>
+  </body>
+</html>

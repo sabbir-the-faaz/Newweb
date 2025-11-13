@@ -1,0 +1,1977 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MD. SABBIR RAHMAN AKASH | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com?plugins=typography,aspect-ratio"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style type="text/tailwindcss">
+      @layer base {
+        html {
+          font-family: 'Lato', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6 {
+          font-family: 'Montserrat', sans-serif;
+          font-weight: 700;
+          color: theme('colors.text-heading');
+        }
+        .prose {
+            --tw-prose-body: theme('colors.text-base');
+            --tw-prose-headings: theme('colors.text-heading');
+            --tw-prose-lead: theme('colors.secondary');
+            --tw-prose-links: theme('colors.primary');
+            --tw-prose-bold: theme('colors.text-heading');
+            --tw-prose-counters: theme('colors.secondary');
+            --tw-prose-bullets: theme('colors.secondary');
+            --tw-prose-hr: theme('colors.zinc.700');
+            --tw-prose-quotes: theme('colors.text-heading');
+            --tw-prose-quote-borders: theme('colors.primary');
+            --tw-prose-captions: theme('colors.secondary');
+            --tw-prose-code: theme('colors.primary.light');
+            --tw-prose-pre-code: theme('colors.zinc.300');
+            --tw-prose-pre-bg: theme('colors.zinc.800');
+            --tw-prose-th-borders: theme('colors.zinc.700');
+            --tw-prose-td-borders: theme('colors.zinc.800');
+            --tw-prose-invert-body: theme('colors.text-base');
+            --tw-prose-invert-headings: theme('colors.text-heading');
+            --tw-prose-invert-lead: theme('colors.secondary');
+            --tw-prose-invert-links: theme('colors.primary');
+            --tw-prose-invert-bold: theme('colors.text-heading');
+            --tw-prose-invert-counters: theme('colors.secondary');
+            --tw-prose-invert-bullets: theme('colors.secondary');
+            --tw-prose-invert-hr: theme('colors.zinc.700');
+            --tw-prose-invert-quotes: theme('colors.text-heading');
+            --tw-prose-invert-quote-borders: theme('colors.primary');
+            --tw-prose-invert-captions: theme('colors.secondary');
+            --tw-prose-invert-code: theme('colors.primary.light');
+            --tw-prose-invert-pre-code: theme('colors.zinc.300');
+            --tw-prose-invert-pre-bg: theme('colors.zinc.800');
+            --tw-prose-invert-th-borders: theme('colors.zinc.700');
+            --tw-prose-invert-td-borders: theme('colors.zinc.800');
+        }
+      }
+    </style>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: {
+                DEFAULT: '#2dd4bf',
+                light: '#5eead4',
+                dark: '#14b8a6',
+              },
+              secondary: '#a1a1aa', // zinc-400
+              'text-base': '#d4d4d8',   // zinc-300
+              'text-heading': '#f4f4f5', // zinc-100
+              'background': '#18181b', // zinc-900
+              'surface': '#27272a',    // zinc-800
+              'accent': '#f59e0b',
+            },
+            typography: ({ theme }) => ({
+                DEFAULT: {
+                    css: {
+                        color: theme('colors.text-base'),
+                        a: {
+                            color: theme('colors.primary.DEFAULT'),
+                            '&:hover': {
+                                color: theme('colors.primary.dark'),
+                            },
+                        },
+                        'h1, h2, h3, h4, h5, h6': {
+                           color: theme('colors.text-heading'),
+                        },
+                         ul: {
+                            '> li::before': {
+                                'background-color': theme('colors.secondary'),
+                            },
+                        },
+                    },
+                },
+            }),
+          }
+        }
+      }
+    </script>
+    <script src="https://unpkg.com/@babel/standalone@7.24.7/babel.min.js"></script>
+    
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-router-dom": "https://aistudiocdn.com/react-router-dom@^7.9.5",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.553.0",
+    "framer-motion": "https://aistudiocdn.com/framer-motion@^11.5.1"
+  }
+}
+</script>
+</head>
+  <body class="bg-background">
+    <div id="root"></div>
+    <script type="text/babel" data-type="module">
+import React, { useState, useEffect, useMemo } from 'react';
+import ReactDOM from 'react-dom/client';
+import { HashRouter, Routes, Route, NavLink, Link, useParams, useLocation } from 'react-router-dom';
+import { 
+    Menu, X, Github, Linkedin, Book, ArrowRight, Calendar, User, Briefcase, BookOpen, 
+    UserCheck, ExternalLink, ArrowLeft, Search, Tag, Share2, Twitter, Facebook, 
+    Mail, MapPin, Trophy, Youtube, BookText, CheckCircle, Loader, FileText, Users, Award as AwardIcon, Languages, Mic, Building, GraduationCap, Camera
+} from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+
+// --- START: constants.ts ---
+const PERSONAL_INFO = {
+  name: "MD. SABBIR RAHMAN AKASH",
+  title: "Computer Vision & Sustainable Technology Researcher | Business Development Strategist",
+  bio: "Passionate about driving global change through innovation, seeking a Ph.D. in Computer Engineering to advance computer vision and sustainable technology through research and industry experience.",
+  emails: [
+    { address: "sabbir4development@gmail.com", purpose: "For professional work" },
+    { address: "sabbir4research@gmail.com", purpose: "For research work" },
+  ],
+  location: "Dhaka, Bangladesh",
+};
+
+const HIGHLIGHTS = [
+  { icon: FileText, title: '4+ Publications', description: 'Published in international journals and conferences on sustainable technology.' },
+  { icon: Users, title: 'Leadership Roles', description: 'Founded a research-focused club and led teams of over 40 members.' },
+  { icon: AwardIcon, title: 'Multiple Awards', description: 'Recognized for poster presentations, innovation, and IT-based case studies.' },
+  { icon: Languages, title: 'IELTS Band 7', description: 'Demonstrated English proficiency for academic and professional success.' },
+];
+
+const COMMUNICATION_HIGHLIGHTS = [
+  { icon: FileText, value: '4+', label: 'Publications' },
+  { icon: Users, value: '40+', label: 'Team Members Led' },
+  { icon: Mic, value: '4', label: 'Podcasts Hosted' },
+  { icon: Youtube, value: '2', label: 'YouTube Channels' },
+];
+
+const SKILLS = [
+  { name: 'Computer Vision (YOLOv8, Detectron2)', level: 95 },
+  { name: 'Machine Learning (PyTorch, OpenCV)', level: 90 },
+  { name: 'Programming (Python, C++, SQL)', level: 88 },
+  { name: 'Business Development & Strategy', level: 92 },
+  { name: 'Embedded Systems (Jetson Nano, Linux)', level: 80 },
+  { name: 'Public Speaking & Presentation', level: 98 },
+];
+
+const EDUCATION = [
+  {
+    institution: 'Khulna University of Engineering & Technology (KUET)',
+    degree: 'B.Sc in Leather Engineering (CGPA 3.27 out of 4.00)',
+    duration: '2019 - March 2024',
+    details: [
+      'Studied at a prestigious Top #2 Public Engineering University in Bangladesh.',
+      'Participated in four semesters of undergraduate research resulting in 1 thesis, 3 conference papers, and 1 journal publication.',
+      'Medium of instruction was English.',
+    ],
+    thesisTitle: 'Development of an Automated Grading System for Finished Leather',
+    images: [
+        'https://picsum.photos/seed/kuet1/800/600',
+        'https://picsum.photos/seed/kuet2/800/600',
+        'https://picsum.photos/seed/kuet3/800/600',
+        'https://picsum.photos/seed/kuet4/800/600',
+        'https://picsum.photos/seed/kuet5/800/600',
+        'https://picsum.photos/seed/kuet6/800/600',
+    ]
+  }
+];
+
+const CERTIFICATIONS = [
+  { name: 'Google Data Analytics Professional Certificate', provider: 'Coursera', duration: '9 months' },
+  { name: 'Phitron: CSE Fundamentals with Phitron', provider: 'Online Bootcamp', details: 'Covered core CS topics including C, C++, Data Structures, Algorithms, OOP with Python, and Database Systems.'},
+  { name: 'Introduction to Artificial Intelligence (AI)', provider: 'Coursera' },
+  { name: 'Data Science for Everyone', provider: 'DataCamp' },
+  { name: 'Intermediate Python', provider: 'DataCamp' },
+  { name: 'Introduction to Python', provider: 'DataCamp' },
+];
+
+const TIMELINE_EVENTS = [
+    {
+        type: 'teaching',
+        icon: BookOpen,
+        title: 'Mathematics & Computer Science Lecturer',
+        subtitle: 'East West School & College',
+        duration: 'June 2025 - Continuing',
+        description: [
+            'Teaching Edexcel O Level & A Level Computer Science and Mathematics.',
+            'Designed curriculum-aligned lessons on algorithms, Python programming, and system fundamentals.',
+            'Mentored students on computational thinking and academic research basics.',
+            'Handled administrative tasks including scheduling, record keeping, and staff coordination.',
+        ]
+    },
+    {
+        type: 'professional',
+        icon: Briefcase,
+        title: 'Junior Officer- Business Development',
+        subtitle: 'Picard - A Reputed Leather Bag manufacturing company',
+        duration: 'Jan 2025 - June 2025',
+        description: [
+          'Worked on leather bag development for Calvin Klein (CK) and Tommy Hilfiger (TH).',
+          'Communicated with buyers, developed prototypes as per feedback and reviewed spec sheets.',
+          'Ordered sample materials, tracked in-house sample progress, and maintained documentation.',
+          'Presented innovative, tech-driven process improvements to management, enhancing production efficiency and demonstrating strong strategic communication.'
+        ]
+    },
+    {
+        type: 'professional',
+        icon: Briefcase,
+        title: 'Computer Vision Engineer',
+        subtitle: 'Mart Builders',
+        duration: 'June 2024 - Dec 2024',
+        description: [
+          'Worked with PyTorch, OpenCV, Linux System, & NVidia Jetson Nano.',
+          'Trained & deployed YOLOv8 on Jetson Nano (4gb) for real-time segmentation via camera (c270).',
+          'Led AI integration in a Mars rover-inspired robot for gas pipeline crack and defect detection.'
+        ]
+    },
+    {
+        type: 'leadership',
+        icon: UserCheck,
+        title: 'Founder & President',
+        subtitle: 'Neuronite, KUET',
+        duration: 'May 2023 - Mar 2024',
+        description: [
+            'Established a club and led a 40-member executive team, impacting thousands.',
+            'Led 9 programs in 1 year (workshops, podcasts, coaching, event launching).',
+            'Focused on developing a research-based organization in AI, Machine Learning, and Image Processing.',
+        ],
+        image: 'https://i.imgur.com/wYKiVUA.png',
+    },
+    {
+        type: 'teaching',
+        icon: BookOpen,
+        title: 'Instructor',
+        subtitle: 'Neuronite, KUET',
+        duration: 'May 2023 - Mar 2024',
+        description: [
+            'Conducted classes on C programming, data structures, and algorithms.',
+            'Designed the syllabus and arranged written and practical exams.',
+        ]
+    },
+    {
+        type: 'professional',
+        icon: Briefcase,
+        title: 'Internship',
+        subtitle: 'Apex Footwear Limited',
+        duration: 'Jan 2023 - Feb 2023',
+        description: [
+          'Conducted industry research on production and quality control and prepared recommendations for maximum return on investment.',
+          'Provided General managers with insights about implementing new technology (automation) and shared business plans/ideas.'
+        ]
+    },
+    {
+        type: 'leadership',
+        icon: UserCheck,
+        title: 'Senior Executive of IT & Resources',
+        subtitle: 'KUET Career Club',
+        duration: 'Mar 2022 - Mar 2023',
+        description: [
+            'Hosted & organized 4 career-oriented podcasts as Career Impact Leader.',
+            'Managed a junior executive panel and organized 13 programs in 1 year.',
+        ]
+    },
+    {
+        type: 'leadership',
+        icon: UserCheck,
+        title: 'Assistant Training Officer',
+        subtitle: 'Prism, KUET',
+        duration: 'Apr 2022 - Mar 2023',
+        description: [
+            'Developed evaluation questions for workshops on data analysis, Excel, etc.',
+            'Monitored the quality of classes and class materials.',
+        ]
+    },
+    {
+        type: 'professional',
+        icon: Briefcase,
+        title: 'Co-founder, IT Incubation Centre',
+        subtitle: 'Bopon, KUET',
+        duration: 'Apr 2022 - Oct 2022',
+        description: [
+          'Worked to establish a platform for Consumers, Farmers, and Researchers.',
+          'Engaged in the business development sector to grow the platform.'
+        ]
+    },
+    {
+        type: 'leadership',
+        icon: UserCheck,
+        title: 'IT & Content Creation Officer',
+        subtitle: 'KUET Robotics & IoT Club',
+        duration: 'Mar 2022 - 2024',
+        description: [
+            'Used Photoshop, Premier Pro, Illustrator, Canva, etc. to create different content.',
+            'Provided technical support during workshops and events.',
+        ]
+    },
+    {
+        type: 'professional',
+        icon: Briefcase,
+        title: 'Executive Planner',
+        subtitle: 'Wingardea',
+        duration: 'June 2021 - Nov 2021',
+        description: [
+          'Worked on planning before launching events/products for an online e-commerce startup.',
+          'Conducted research to develop strategies based on the latest industry trends.'
+        ]
+    },
+    {
+        type: 'teaching',
+        icon: BookOpen,
+        title: 'Founder & Teacher',
+        subtitle: 'ParallelX Academia',
+        duration: 'May 2020 - Present',
+        description: [
+            'Founded an online organization focusing on the promotion of STEM knowledge.',
+            'Acted as a teacher for mathematics, programming, and Science.',
+            'Created an opportunity for others to share their knowledge with the world.',
+        ]
+    },
+];
+
+
+const PROJECTS = [
+  {
+    slug: 'automated-leather-grading',
+    title: 'Automated Grading System for Finished Leather',
+    category: 'Computer Vision',
+    thumbnail: 'https://picsum.photos/seed/leather/600/400',
+    description: 'A computer vision system using Detectron2 and YOLOv8 for automated defect detection in the leather industry.',
+    longDescription: 'This thesis project involved the development of an automated system to grade finished leather. It employs Detectron2 with ResNet50 for defect instance segmentation and YOLOv8 for detecting hair roots. The system achieved high accuracy (mAP50: 0.995) using data collected from Apex Footwear Limited. It represents a significant step towards automating quality control in leather manufacturing.',
+    images: ['https://picsum.photos/seed/leather-detail1/800/600', 'https://picsum.photos/seed/leather-detail2/800/600'],
+    technologies: ['Python', 'Detectron2', 'YOLOv8', 'ResNet50', 'OpenCV', 'PyTorch'],
+    repoLink: 'https://github.com/sabbir-the-faaz',
+  },
+  {
+    slug: 'gas-pipeline-detection',
+    title: 'Real-Time Gas Pipeline Defect Detection',
+    category: 'Embedded AI',
+    thumbnail: 'https://picsum.photos/seed/pipeline/600/400',
+    description: 'An embedded AI system on a Jetson Nano for detecting cracks in gas pipelines in real-time.',
+    longDescription: 'As a Computer Vision Engineer at Mart Builders, I researched and deployed models like YOLOv8 and Detectron2 on a Jetson Nano for real-time gas pipeline defect detection. This involved developing custom datasets, training models for high accuracy, and integrating the AI into a Mars rover-inspired robot for practical, real-world application.',
+    images: ['https://picsum.photos/seed/pipeline-detail1/800/600', 'https://picsum.photos/seed/pipeline-detail2/800/600'],
+    technologies: ['YOLOv8', 'Detectron2', 'Jetson Nano', 'PyTorch', 'OpenCV', 'Linux'],
+    repoLink: 'https://github.com/sabbir-the-faaz',
+  },
+  {
+    slug: 'ride-sharing-system',
+    title: 'Ride-Sharing System',
+    category: 'Software Engineering',
+    thumbnail: 'https://picsum.photos/seed/ride/600/400',
+    description: 'A Python-based OOP system for a ride-sharing service, handling user management and payment processing.',
+    longDescription: 'Completed as part of the Phitron CSE Fundamentals bootcamp, this project is a Python-based Object-Oriented Programming system designed to simulate a ride-sharing service. It includes modules for user management (riders and drivers), ride matching algorithms, and payment processing, demonstrating core software engineering principles.',
+    images: ['https://picsum.photos/seed/ride-detail1/800/600'],
+    technologies: ['Python', 'Object-Oriented Programming', 'System Design'],
+    repoLink: 'https://github.com/sabbir-the-faaz',
+  },
+];
+
+const BLOG_POSTS = [
+  {
+    slug: 'the-rise-of-yolov8',
+    title: 'The Rise of YOLOv8 in Real-Time Object Detection',
+    date: '2023-10-26',
+    author: PERSONAL_INFO.name,
+    category: 'Computer Vision',
+    excerpt: 'YOLOv8 is setting new standards in real-time object detection. In this post, we explore its architecture, performance improvements, and practical applications.',
+    content: `
+      <p>The YOLO (You Only Look Once) family of models has revolutionized real-time object detection. With each iteration, it gets faster and more accurate. The latest version, YOLOv8, continues this trend, offering state-of-the-art performance that is accessible to researchers and developers worldwide. This post explores what makes YOLOv8 a game-changer.</p>
+    `,
+    featuredImage: 'https://picsum.photos/seed/yolo/800/400',
+  },
+  {
+    slug: 'sustainable-tech-solutions',
+    title: 'Sustainable Technology: A Path to a Greener Future',
+    date: '2023-09-15',
+    author: PERSONAL_INFO.name,
+    category: 'Sustainability',
+    excerpt: 'Technology and sustainability can go hand-in-hand. This article discusses innovative research in areas like eco-friendly materials and waste management that can lead to a more sustainable planet.',
+    content: `
+      <p>My research into using bagasse for goatskin preservation and co-composting techniques for tannery waste are small examples of a larger movement: using scientific innovation for sustainability. This post will explore other exciting frontiers where technology is being used to solve critical environmental challenges.</p>
+    `,
+    featuredImage: 'https://picsum.photos/seed/green-tech/800/400',
+  },
+];
+
+const SOCIAL_LINKS = [
+  { name: 'GitHub', url: 'https://github.com/sabbir-the-faaz', icon: Github },
+  { name: 'LinkedIn', url: 'https://www.linkedin.com/in/md-sabbir-rahman-akash-78a70716b/', icon: Linkedin },
+  { name: 'ResearchGate', url: 'https://www.researchgate.net/profile/Md-Sabbir-Rahman-Akash', icon: Book },
+];
+
+const RESEARCH_PROJECTS = [
+  {
+    slug: 'automated-leather-grading-research',
+    title: 'Development of an Automated Grading System for Finished Leather',
+    institution: 'Khulna University of Engineering & Technology (KUET)',
+    duration: '2020 - 2024',
+    supervisor: 'Prof. Dr. Md. Abul Hashem',
+    image: 'https://picsum.photos/seed/leather-tech/800/400',
+    description: [
+      'Employed Detectron2 with ResNet50 for defect instance segmentation and YOLOv8 for hair root detection.',
+      'Achieved high accuracy with Precision: 0.928, Recall: 0.977, and mAP50: 0.995.',
+      'Collected and analyzed original leather samples from industry partner Apex Footwear Limited.',
+    ],
+    longDescription: 'This undergraduate thesis focuses on creating an automated system for grading finished leather, a critical quality control step in the leather industry. The system utilizes advanced computer vision techniques, specifically Detectron2 with a ResNet50 backbone for precise instance segmentation of various defects, and YOLOv8 for the challenging task of detecting hair roots. By training on a custom dataset collected from our industry partner, Apex Footwear Limited, the system achieved exceptional performance metrics. This research provides a robust and efficient alternative to manual inspection, paving the way for increased consistency and automation in leather manufacturing.',
+    images: ['https://picsum.photos/seed/leather-tech-detail1/800/600', 'https://picsum.photos/seed/leather-tech-detail2/800/600'],
+  },
+  {
+    slug: 'gas-pipeline-defect-detection-research',
+    title: 'Real-Time Gas Pipeline Defect Detection',
+    institution: 'Mart Builders, Computer Vision Engineer',
+    duration: 'June 2024 - Dec 2024',
+    image: 'https://picsum.photos/seed/pipeline-cv/800/400',
+    description: [
+      'Researched and deployed computer vision models (YOLOv8, Detectron2) on Jetson Nano.',
+      'Developed custom datasets and trained models for high-accuracy crack detection.',
+      'Integrated AI into a Mars rover-inspired robot for practical application in real-world problem-solving.',
+    ],
+    longDescription: 'As a Computer Vision Engineer at Mart Builders, this project involved researching and deploying state-of-the-art computer vision models like YOLOv8 and Detectron2 on an NVIDIA Jetson Nano. The goal was to create a real-time system for detecting cracks and defects in gas pipelines. This required developing custom datasets, fine-tuning the models for optimal accuracy on embedded hardware, and integrating the final AI solution into a Mars rover-inspired robot for practical, autonomous inspection tasks.',
+    images: ['https://picsum.photos/seed/pipeline-cv-detail1/800/600'],
+    videoUrl: 'https://www.youtube.com/embed/ScMzIvxBSi4'
+  },
+  {
+    slug: 'co-composting-tannery-waste-research',
+    title: 'Atypical co-composting technique of managing tannery limed fleshing',
+    institution: "Md. Abul Hashem's Lab",
+    duration: 'Journal Publication Research',
+    image: 'https://picsum.photos/seed/compost-science/800/400',
+    description: [
+      'Developed an atypical co-composting technique to transform tannery limed fleshing into nutrient-rich compost, reducing solid waste pollution.',
+      'Ensured compost met nutrient and metal standards, offering a sustainable waste management solution.',
+      'Designed the graphical abstract.',
+    ],
+    longDescription: 'This research, published in Waste Management Bulletin, introduces an innovative co-composting method for managing limed fleshing, a major solid waste product from tanneries. By combining tannery waste with organic materials, we developed a process that effectively transforms hazardous waste into a nutrient-rich compost suitable for agricultural use. The resulting compost was rigorously tested to ensure it met all standards for essential nutrients and heavy metal content, providing a viable and sustainable solution to a significant environmental challenge in the leather industry.',
+    images: ['https://picsum.photos/seed/compost-science-detail1/800/600'],
+  },
+  {
+    slug: 'sustainable-goatskin-preservation-research',
+    title: 'Sustainable Goatskin Preservation using Bagasse',
+    institution: 'International Scientific-Practical Conference Research',
+    duration: '2020',
+    image: 'https://i.imgur.com/cN9pjkI.png',
+    description: [
+        'Analyzed the qualitative aspects of the sample with respect to time.',
+        'Conducted research on sustainable goat skin preservation methods using plant-based alternatives to reduce environmental impact.',
+        'Developed the preservation paste and also the sample.'
+    ],
+    longDescription: 'Presented at an International Scientific-Practical Conference, this research explored the use of bagasse, a byproduct of sugarcane processing, as a sustainable alternative to traditional salts for preserving goatskins. The study involved developing a preservation paste from bagasse and analyzing its effectiveness over time. The results demonstrated a promising, eco-friendly method to reduce the high chloride content in tannery effluents, a major source of water pollution.',
+  },
+  {
+    slug: 'chromium-adsorption-research',
+    title: 'Adsorption of chromium from tannery wastewater on russet potato peel charcoal',
+    institution: 'International Conference Research',
+    duration: '2021',
+    image: 'https://picsum.photos/seed/chemistry-water/800/400',
+    description: [
+        'Investigated chromium adsorption from tannery wastewater using russet potato peel charcoal as an eco-friendly adsorbent.',
+        'Achieved 98.9% chromium removal, optimizing parameters like pH, contact time, and dose to meet discharge limits.',
+    ],
+    longDescription: 'This project investigated the use of activated charcoal derived from russet potato peels as a low-cost, eco-friendly adsorbent for removing chromium from tannery wastewater. We systematically optimized various parameters, including pH, contact time, and adsorbent dosage, to maximize removal efficiency. The process successfully achieved a 98.9% chromium removal rate, demonstrating a highly effective and sustainable method for treating industrial wastewater to meet environmental discharge standards.',
+    images: ['https://i.imgur.com/9KAJR8t.png', 'https://i.imgur.com/Qgobdft.png', 'https://i.imgur.com/1JeMFXz.png'],
+  },
+  {
+    slug: 'eco-brick-production-research',
+    title: 'Laboratory scale brick production from leather buffing dust',
+    institution: 'International Conference Research',
+    duration: '2023',
+    image: 'https://picsum.photos/seed/eco-brick/800/400',
+    description: [
+      'Developed eco-friendly bricks by incorporating leather buffing dust with clay, reducing tannery solid waste pollution.',
+      'Achieved 9.2 MPa compressive strength at 5% buffing dust, demonstrating environmental and structural feasibility.',
+    ],
+    longDescription: 'This research focused on creating eco-friendly building materials by incorporating leather buffing dust, another significant tannery waste product, into traditional clay bricks. We tested various compositions and found that bricks with 5% buffing dust achieved a compressive strength of 9.2 MPa, meeting standards for certain construction applications. This work presents a dual benefit: reducing solid waste landfill and creating a value-added, sustainable construction material.',
+    images: ['https://picsum.photos/seed/eco-brick-detail1/800/600', 'https://picsum.photos/seed/eco-brick-detail2/800/600'],
+  },
+  {
+    slug: 'orange-peel-preservation-research',
+    title: 'Biodegradable Solid Waste (Orange Peel) Preserved Goat Skin',
+    institution: 'Poster Presentation Research',
+    duration: '2023',
+    image: 'https://picsum.photos/seed/orange-peel/800/400',
+    description: [
+      'Analyzed samples, interpreted results, and developed an organic solution for preserving raw skins.',
+    ],
+    longDescription: 'This award-winning poster presentation showcased research on using an organic solution derived from orange peels to preserve raw goat skins. The project involved sample analysis and result interpretation to validate the efficacy of this biodegradable alternative to conventional chemical preservation methods, contributing to greener practices in the leather industry.',
+  },
+  {
+    slug: 'autofitting-footwear-research',
+    title: 'Air-Technology-Based Autofitting Footwear with an Eco-friendly Composite',
+    institution: 'Poster Presentation Research (with Prof. Md. Imrul kayes Limon)',
+    duration: '2023',
+    image: 'https://picsum.photos/seed/footwear-tech/800/400',
+    description: [
+      'Innovated the idea of using air for fitting of footwear.',
+      'Studied on jute fiber based eco-friendly composite for footwear sole.',
+    ],
+    longDescription: 'This research, conducted in collaboration with Prof. Md. Imrul Kayes Limon, introduced two key innovations. The first is a concept for autofitting footwear using air-technology for personalized comfort. The second is the development of an eco-friendly composite material for footwear soles based on jute fiber, promoting the use of sustainable and locally sourced materials in the footwear industry.',
+  },
+  {
+    slug: 'graphene-wall-sheet-research',
+    title: 'Innovated Fe-doped graphene coated wall sheet for natural air cleaning and cooling',
+    institution: 'Poster Presentation Research',
+    duration: '2020',
+    image: 'https://i.imgur.com/8s24M6i.png',
+    description: [
+      'Innovated an Fe-doped graphene coated wall sheet designed for natural air cleaning and cooling applications.',
+    ],
+    longDescription: 'This early-stage innovative project proposed the development of a wall sheet coated with Iron-doped graphene. The concept leverages the unique properties of this advanced material for passive air purification and natural cooling, potentially offering a sustainable solution for improving indoor environmental quality.',
+  },
+];
+
+
+const PUBLICATIONS = [
+  {
+    type: 'Journal',
+    title: 'Atypical co-composting technique of managing tannery limed fleshing',
+    details: 'Hashem, M. A., et al. (2024). Waste Management Bulletin, 1(4), 23-29.',
+    link: 'https://doi.org/10.1016/j.wmb.2023.08.003',
+  },
+  {
+    type: 'Conference',
+    title: 'Laboratory scale brick production from leather buffing dust to manage solid waste in tannery',
+    details: 'Hashem, M. A., Ahmed, T., Fuad, M. M., & Akash, M. S. R. (2023). WasteSafe 2023, Khulna, Bangladesh.',
+  },
+  {
+    type: 'Conference',
+    title: 'Adsorption of chromium from tannery wastewater on russet potato peel charcoal',
+    details: 'Paul, S., Milu, M. S., Hashem, M. A., & Akash, M. S. R. (2021). ICSTB-2021, Dhaka, Bangladesh.',
+  },
+  {
+    type: 'Conference',
+    title: 'Bagasse for goatskin preservation to reduce chloride in soaking operation',
+    details: 'Hashem, M. A., Rafid, M. M., & Akash, M. S. R. (2020). International Scientific-Practical Conference, Kyiv, Ukraine, May 14–15.',
+  },
+  {
+    type: 'Poster Presentation',
+    title: 'Developed fire-resistant automobile seat leather using biodegradable orange peel-preserved goat skin',
+    details: 'Akash, M.S.R., et al. (2023). Presented at 4th Annual Seminar on Leather Sector, KUET.',
+  },
+  {
+    type: 'Poster Presentation',
+    title: 'Designed air-technology-based autofitting footwear with eco-friendly composite sole',
+    details: 'Akash, M.S.R., et al. (2023). Presented at 4th Annual Seminar on Leather Sector, KUET.',
+  },
+  {
+    type: 'Poster Presentation',
+    title: 'Innovated Fe-doped graphene coated wall sheet for natural air cleaning and cooling',
+    details: 'Akash, M.S.R., & Nafi, A. (2020). Presented at Khulna University of Engineering & Technology (KUET).',
+  },
+];
+
+const AWARDS = [
+  {
+    slug: 'winner-best-poster-kuet-2023',
+    title: 'Winner and Best Poster Presentation Award',
+    organization: 'KUET Leather Engineering Seminar Series 2023',
+    date: 'September 2023',
+    description: 'Awarded for outstanding research on Biodegradable Solid Waste (Orange Peel) Preserved Goat Skin in the Production of Fire Resistance Automobile Seat Leather.',
+    longDescription: 'Received the top prize and the award for the best poster presentation at the KUET Leather Engineering Seminar Series in 2023. The research focused on utilizing biodegradable solid waste, specifically orange peels, for preserving goat skin to produce fire-resistant automobile seat leather. This innovative approach addresses both waste management and the development of sustainable, high-performance materials for the automotive industry.',
+    image: 'https://i.imgur.com/NZ4Z7zt.png',
+    images: ['https://picsum.photos/seed/award1-detail1/800/600', 'https://picsum.photos/seed/award1-detail2/800/600'],
+    videoUrl: 'https://www.youtube.com/embed/ScMzIvxBSi4'
+  },
+  {
+    slug: 'runners-up-innovation-olympiad-2021',
+    title: 'First Runners Up',
+    organization: 'Red & White Innovation Olympiad 1.0',
+    date: 'January 2021',
+    description: 'Recognized in a national level, health-based case study competition focused on brainstorming and researching new ideas.',
+    longDescription: 'Our team secured the first runners-up position in this highly competitive national innovation olympiad. The challenge was to develop a novel, technology-driven solution to a pressing healthcare issue in Bangladesh. Our proposal involved a mobile health platform aimed at improving maternal and child health in rural areas through accessible information and remote consultations.',
+    image: 'https://picsum.photos/seed/award2/400/200',
+    images: ['https://picsum.photos/seed/award2-detail1/800/600'],
+  },
+  {
+    slug: 'second-runners-up-redesign-2020',
+    title: 'Second Runners Up',
+    organization: 'Redesign 2020, IT-based Case Study Competition',
+    date: 'December 2020',
+    description: 'Awarded for creative solutions for project management software, organized by IIT, University of Dhaka.',
+    longDescription: 'In this IT-based case study competition, we were tasked with redesigning a project management software to improve user experience and team collaboration. Our team achieved the second runners-up position by presenting a comprehensive solution that included a redesigned UI/UX, new feature integrations like AI-powered task scheduling, and a detailed implementation roadmap. The event was organized by the prestigious Institute of Information Technology (IIT) of the University of Dhaka.',
+    image: 'https://picsum.photos/seed/award3/400/200',
+    images: ['https://picsum.photos/seed/award3-detail1/800/600', 'https://picsum.photos/seed/award3-detail2/800/600'],
+  },
+  {
+    slug: 'biz-bash-case-study-2020',
+    title: '6th Position',
+    organization: 'Biz Bash Case Study, KUET Career Club',
+    date: 'May 2020',
+    description: 'Placed in a business case study competition to research and identify new locations for a new business.',
+    longDescription: 'This competition challenged teams to conduct market research and develop a strategic plan for a business looking to expand into new geographical locations. Our team earned the 6th position by delivering a data-driven analysis of potential markets, including competitive landscape, consumer demographics, and financial projections, ultimately recommending a strategic entry point for the business.',
+    image: 'https://i.imgur.com/f3YBqjQ.png'
+  },
+  {
+    slug: 'kuet-technical-scholarship-2019-2024',
+    title: 'Technical Scholarship',
+    organization: 'Khulna University of Engineering & Technology (KUET)',
+    date: '2019 - 2024',
+    description: 'Awarded a technical scholarship for four consecutive years based on academic merit.',
+    longDescription: 'This scholarship was awarded by Khulna University of Engineering & Technology (KUET) in recognition of consistent academic excellence. It was provided for four consecutive years, supporting my undergraduate studies and acknowledging my strong performance in a competitive engineering program.',
+    image: 'https://picsum.photos/seed/award5/400/200'
+  }
+];
+
+const YOUTUBE_INFO = {
+  title: 'Check Out My YouTube Channels',
+  description: 'I create content about computer vision, programming, and sustainable technology. Join our communities on ParallelX Academia and Development4U to learn and innovate together!',
+  channels: [
+    {
+      name: 'ParallelX Academia',
+      url: 'https://www.youtube.com/@parallelxacademia8622',
+      featuredVideoEmbedUrl: 'https://www.youtube-nocookie.com/embed/K8s1DzGeDj0'
+    },
+    {
+      name: 'Development4U',
+      url: 'https://www.youtube.com/@TheworldDevelopment4u'
+    }
+  ]
+};
+// --- END: constants.ts ---
+
+
+// --- START: components/Button.tsx ---
+const Button = ({ 
+  to, 
+  onClick, 
+  children, 
+  variant = 'primary', 
+  className = '', 
+  type = 'button',
+  isLoading = false,
+  disabled = false
+}) => {
+  const baseClasses = "inline-flex items-center justify-center px-6 py-3 text-sm font-semibold rounded-lg shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2 transition-all transform hover:scale-105 duration-300";
+  
+  const variantClasses = {
+    primary: "bg-primary text-slate-900 hover:bg-primary-dark focus:ring-primary",
+    secondary: "bg-surface text-text-heading hover:bg-zinc-700 focus:ring-zinc-600",
+  };
+
+  const disabledClasses = "opacity-60 cursor-not-allowed";
+
+  const combinedClasses = `${baseClasses} ${variantClasses[variant]} ${className} ${disabled || isLoading ? disabledClasses : ''}`;
+
+  if (to) {
+    return (
+      <Link to={to} className={combinedClasses}>
+        {children}
+      </Link>
+    );
+  }
+
+  return (
+    <button type={type} onClick={onClick} className={combinedClasses} disabled={disabled || isLoading}>
+      {isLoading ? (
+        <>
+          <Loader className="animate-spin -ml-1 mr-3 h-5 w-5" />
+          Processing...
+        </>
+      ) : (
+        children
+      )}
+    </button>
+  );
+};
+// --- END: components/Button.tsx ---
+
+// --- START: components/AwardCard.tsx ---
+const AwardCard = ({ award }) => {
+  return (
+    <motion.div
+      className="bg-surface rounded-lg shadow-lg h-full flex flex-col overflow-hidden group"
+      whileHover={{ y: -8, scale: 1.02, boxShadow: "0px 8px 30px rgba(52, 211, 153, 0.2)" }}
+      transition={{ type: 'spring', stiffness: 300 }}
+    >
+      <Link to={`/awards/${award.slug}`} className="flex flex-col flex-grow">
+        {award.image && (
+            <div className="w-full h-40 overflow-hidden">
+                <motion.img 
+                    src={award.image} 
+                    alt={award.title} 
+                    className="w-full h-full object-cover"
+                    whileHover={{ scale: 1.05 }}
+                    transition={{ duration: 0.3 }}
+                />
+            </div>
+        )}
+        <div className="p-6 flex flex-col flex-grow">
+            <div className="flex items-start gap-4">
+                <div className="flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center bg-primary/10 text-primary">
+                    <Trophy size={28} />
+                </div>
+                <div className="flex-1">
+                    <h3 className="text-xl font-bold text-text-heading">{award.title}</h3>
+                    <p className="text-md font-semibold text-primary-dark mb-1">{award.organization}</p>
+                    <div className="flex items-center text-sm text-secondary mt-1">
+                        <Calendar className="h-4 w-4 mr-1.5" />
+                        {award.date}
+                    </div>
+                </div>
+            </div>
+            <p className="text-text-base mt-4 flex-grow line-clamp-3">
+                {award.description}
+            </p>
+            <div className="flex items-center text-primary font-semibold group-hover:text-primary-dark transition-colors mt-4">
+                View Details <ArrowRight className="ml-2 h-4 w-4 transform group-hover:translate-x-1 transition-transform" />
+            </div>
+        </div>
+      </Link>
+    </motion.div>
+  );
+};
+// --- END: components/AwardCard.tsx ---
+
+
+// --- START: components/BlogPostPreview.tsx ---
+const BlogPostPreview = ({ post }) => {
+  return (
+    <motion.div 
+      className="bg-surface rounded-lg shadow-lg overflow-hidden group"
+      whileHover={{ y: -8, scale: 1.02, boxShadow: "0px 8px 30px rgba(52, 211, 153, 0.2)"}}
+      transition={{ type: 'spring', stiffness: 300 }}
+    >
+      <Link to={`/blog/${post.slug}`}>
+        <div className="overflow-hidden">
+          <motion.img 
+            className="w-full h-56 object-cover" 
+            src={post.featuredImage} 
+            alt={post.title} 
+            whileHover={{ scale: 1.05 }}
+            transition={{ duration: 0.3 }}
+          />
+        </div>
+        <div className="p-6">
+          <div className="flex items-center text-sm text-secondary mb-3 space-x-4">
+            <div className="flex items-center">
+              <Calendar className="h-4 w-4 mr-1.5" />
+              {new Date(post.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+            </div>
+            <div className="flex items-center">
+               <User className="h-4 w-4 mr-1.5" />
+               {post.author}
+            </div>
+          </div>
+          <h3 className="text-2xl font-bold text-text-heading mb-2 group-hover:text-primary-dark transition-colors">{post.title}</h3>
+          <p className="text-text-base text-base mb-4 line-clamp-3">{post.excerpt}</p>
+          <div className="flex items-center text-primary font-semibold group-hover:text-primary-dark transition-colors">
+            Read More <ArrowRight className="ml-2 h-4 w-4 transform group-hover:translate-x-1 transition-transform" />
+          </div>
+        </div>
+      </Link>
+    </motion.div>
+  );
+};
+// --- END: components/BlogPostPreview.tsx ---
+
+// --- START: components/ProjectCard.tsx ---
+const ProjectCard = ({ project }) => {
+  return (
+    <motion.div 
+      className="bg-surface rounded-lg shadow-lg overflow-hidden group"
+      whileHover={{ y: -8, scale: 1.02, boxShadow: "0px 8px 30px rgba(52, 211, 153, 0.2)"}}
+      transition={{ type: 'spring', stiffness: 300 }}
+    >
+      <Link to={`/portfolio/${project.slug}`}>
+        <div className="overflow-hidden">
+          <motion.img 
+            className="w-full h-48 object-cover" 
+            src={project.thumbnail} 
+            alt={project.title}
+            whileHover={{ scale: 1.05 }}
+            transition={{ duration: 0.3 }}
+          />
+        </div>
+        <div className="p-6">
+          <p className="text-sm text-primary font-semibold mb-1">{project.category}</p>
+          <h3 className="text-xl font-bold text-text-heading mb-2">{project.title}</h3>
+          <p className="text-text-base text-base mb-4 line-clamp-2">{project.description}</p>
+          <div className="flex flex-wrap gap-2 mb-4">
+            {project.technologies.slice(0, 3).map(tech => (
+              <span key={tech} className="bg-zinc-700 text-text-base text-xs font-medium px-2.5 py-1 rounded-full">{tech}</span>
+            ))}
+          </div>
+          <div className="flex items-center text-primary font-semibold group-hover:text-primary-dark transition-colors">
+            Learn More <ArrowRight className="ml-2 h-4 w-4 transform group-hover:translate-x-1 transition-transform" />
+          </div>
+        </div>
+      </Link>
+    </motion.div>
+  );
+};
+// --- END: components/ProjectCard.tsx ---
+
+// --- START: components/SkillBar.tsx ---
+const SkillBar = ({ skill }) => {
+  return (
+    <div className="mb-4">
+      <div className="flex justify-between mb-1">
+        <span className="text-base font-medium text-text-heading">{skill.name}</span>
+        <span className="text-sm font-medium text-primary">{skill.level}%</span>
+      </div>
+      <div className="w-full bg-zinc-700 rounded-full h-2.5">
+        <motion.div 
+          className="bg-primary h-2.5 rounded-full"
+          initial={{ width: 0 }}
+          whileInView={{ width: `${skill.level}%` }}
+          viewport={{ once: true }}
+          transition={{ duration: 1, ease: 'easeOut' }}
+        />
+      </div>
+    </div>
+  );
+};
+// --- END: components/SkillBar.tsx ---
+
+// --- START: components/YouTubeChannel.tsx ---
+const YouTubeChannel = () => {
+    const [isPlaying, setIsPlaying] = useState(false);
+
+    const itemVariants = {
+        hidden: { y: 20, opacity: 0 },
+        visible: {
+            y: 0,
+            opacity: 1,
+            transition: { duration: 0.6, ease: "easeOut" }
+        },
+    };
+
+    const containerVariants = {
+        hidden: { opacity: 0 },
+        visible: {
+            opacity: 1,
+            transition: { staggerChildren: 0.2 },
+        },
+    };
+
+    const featuredVideoUrl = YOUTUBE_INFO.channels.find(c => c.featuredVideoEmbedUrl)?.featuredVideoEmbedUrl;
+    
+    const videoId = featuredVideoUrl ? featuredVideoUrl.split('/').pop()?.split('?')[0] : null;
+
+    const thumbnailUrl = videoId ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg` : '';
+    // Removed mute=1 as click is a direct user gesture, allowing sound.
+    const autoplayUrl = videoId ? `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1` : '';
+
+    return (
+        <motion.section
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+        >
+            <motion.div variants={itemVariants} className="text-center">
+                <h2 className="text-3xl font-bold mb-4">{YOUTUBE_INFO.title}</h2>
+                <p className="text-lg text-secondary max-w-3xl mx-auto mb-10">
+                    {YOUTUBE_INFO.description}
+                </p>
+            </motion.div>
+            <motion.div
+                variants={itemVariants}
+                className="bg-surface rounded-lg shadow-xl p-8 md:p-12"
+            >
+                <div className={`grid ${videoId ? 'lg:grid-cols-2' : 'lg:grid-cols-1'} gap-8 lg:gap-12 items-center`}>
+                    {videoId && (
+                        <div className="aspect-w-16 aspect-h-9 relative rounded-lg shadow-md overflow-hidden">
+                            {!isPlaying ? (
+                                <div 
+                                    className="absolute inset-0 group cursor-pointer"
+                                    onClick={() => setIsPlaying(true)}
+                                    role="button"
+                                    aria-label="Play video"
+                                >
+                                    <img
+                                        src={thumbnailUrl}
+                                        alt="YouTube video thumbnail"
+                                        className="w-full h-full object-cover"
+                                    />
+                                    <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
+                                        <div className="w-20 h-20 bg-black/50 rounded-full flex items-center justify-center group-hover:bg-primary transition-colors duration-300">
+                                          <Youtube size={48} className="text-white" />
+                                        </div>
+                                    </div>
+                                </div>
+                            ) : (
+                                <iframe
+                                    className="w-full h-full"
+                                    src={autoplayUrl}
+                                    title="YouTube video player"
+                                    frameBorder="0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    allowFullScreen
+                                ></iframe>
+                            )}
+                        </div>
+                    )}
+                    <div className="flex flex-col items-center lg:items-start justify-center">
+                         <div className="flex flex-col sm:flex-row flex-wrap gap-4">
+                            {YOUTUBE_INFO.channels.map(channel => (
+                                <a key={channel.name} href={channel.url} target="_blank" rel="noopener noreferrer">
+                                    <Button>
+                                        <Youtube className="mr-2 h-5 w-5" />
+                                        Visit {channel.name}
+                                    </Button>
+                                </a>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            </motion.div>
+        </motion.section>
+    );
+};
+// --- END: components/YouTubeChannel.tsx ---
+
+// --- START: components/ExperienceTimeline.tsx ---
+const ExperienceTimeline = ({ events }) => {
+    const typeColors = {
+        professional: 'bg-blue-500/20 text-blue-300 border-blue-500/30',
+        teaching: 'bg-green-500/20 text-green-300 border-green-500/30',
+        leadership: 'bg-purple-500/20 text-purple-300 border-purple-500/30',
+    };
+
+    const iconColors = {
+        professional: 'bg-blue-500/20 text-blue-300',
+        teaching: 'bg-green-500/20 text-green-300',
+        leadership: 'bg-purple-500/20 text-purple-300',
+    };
+
+    const TimelineCard = ({ event }) => {
+        const cardVariants = {
+            hidden: { opacity: 0, x: 50 },
+            visible: { 
+                opacity: 1, 
+                x: 0,
+                transition: { duration: 0.5, ease: 'easeOut' }
+            },
+        };
+
+        return (
+            <motion.div
+                className="flex items-start gap-6 relative pl-16"
+                variants={cardVariants}
+            >
+                <div className={`absolute left-0 top-0 w-12 h-12 rounded-full flex items-center justify-center ${iconColors[event.type]} z-10`}>
+                    <event.icon size={24} />
+                </div>
+                <div className={`bg-surface p-6 rounded-lg shadow-lg w-full border-l-4 ${typeColors[event.type]}`}>
+                    {event.image && (
+                        <img src={event.image} alt={event.title} className="w-full h-auto rounded-md mb-4 object-cover" />
+                    )}
+                    <h3 className="text-xl font-bold text-text-heading">{event.title}</h3>
+                    <p className="text-md font-semibold text-primary mb-1">{event.subtitle}</p>
+                    <p className="text-sm text-secondary mb-3">{event.duration}</p>
+                    <ul className="list-disc list-inside text-text-base space-y-1">
+                        {event.description.map((point, i) => <li key={i}>{point}</li>)}
+                    </ul>
+                </div>
+            </motion.div>
+        );
+    };
+
+    const containerVariants = {
+      hidden: {},
+      visible: {
+        transition: {
+          staggerChildren: 0.3,
+        }
+      }
+    }
+    
+    if (!events || events.length === 0) {
+        return null;
+    }
+
+    return (
+        <div className="relative max-w-4xl mx-auto">
+             <motion.div 
+                className="absolute left-6 top-0 h-full w-1 bg-primary/30 origin-top" 
+                initial={{ scaleY: 0 }}
+                whileInView={{ scaleY: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 2, ease: 'circOut' }}
+             />
+            <motion.div 
+              className="space-y-12"
+              variants={containerVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.1 }}
+            >
+                {events.map((event, index) => (
+                   <TimelineCard key={index} event={event} />
+                ))}
+            </motion.div>
+        </div>
+    );
+};
+// --- END: components/ExperienceTimeline.tsx ---
+
+// --- START: components/ResearchCard.tsx ---
+const ResearchCard = ({ project }) => {
+  return (
+    <motion.div
+      className="bg-surface rounded-lg shadow-xl overflow-hidden flex flex-col group h-full"
+      whileHover={{ y: -8, scale: 1.02, boxShadow: "0px 8px 30px rgba(52, 211, 153, 0.2)" }}
+      transition={{ type: 'spring', stiffness: 300 }}
+    >
+      <Link to={`/research/${project.slug}`} className="flex flex-col flex-grow">
+        {project.image && (
+          <div className="w-full h-56 overflow-hidden">
+            <motion.img 
+              src={project.image} 
+              alt={project.title} 
+              className="w-full h-full object-cover" 
+              whileHover={{ scale: 1.05 }}
+              transition={{ duration: 0.3 }}
+            />
+          </div>
+        )}
+        <div className="p-6 flex flex-col flex-grow">
+          <h3 className="text-xl font-bold text-text-heading mb-1">{project.title}</h3>
+          <p className="text-md font-semibold text-primary mb-1">{project.institution}</p>
+          <p className="text-sm text-secondary mb-4">{project.duration}{project.supervisor && ` | Supervisor: ${project.supervisor}`}</p>
+          <ul className="space-y-2 flex-grow">
+            {project.description.slice(0, 2).map((point, i) => (
+              <li key={i} className="flex items-start gap-2">
+                <CheckCircle className="h-5 w-5 text-primary flex-shrink-0 mt-1" />
+                <span className="text-text-base line-clamp-2">{point}</span>
+              </li>
+            ))}
+            {project.description.length > 2 && <li className="text-sm text-secondary pl-7">...and more</li>}
+          </ul>
+           <div className="flex items-center text-primary font-semibold group-hover:text-primary-dark transition-colors mt-4 pt-4 border-t border-zinc-700/50">
+                View Details <ArrowRight className="ml-2 h-4 w-4 transform group-hover:translate-x-1 transition-transform" />
+            </div>
+        </div>
+      </Link>
+    </motion.div>
+  );
+};
+// --- END: components/ResearchCard.tsx ---
+
+// --- START: components/EducationCard.tsx ---
+const EducationCard = ({ education, onViewGallery }) => {
+  const hasImages = education.images && education.images.length > 0;
+
+  return (
+    <motion.div
+      className="bg-surface rounded-lg shadow-xl overflow-hidden group"
+      whileHover={{ y: -8, scale: 1.02, boxShadow: "0px 8px 30px rgba(52, 211, 153, 0.2)" }}
+      transition={{ type: 'spring', stiffness: 300 }}
+    >
+      <div className="p-6 flex flex-col h-full">
+        <div className="flex items-start gap-4 mb-4">
+          <div className="flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center bg-primary/10 text-primary">
+              <GraduationCap size={28} />
+          </div>
+          <div>
+            <h3 className="text-xl font-bold text-text-heading">{education.institution}</h3>
+            <p className="text-md font-semibold text-primary-dark">{education.degree}</p>
+            <p className="text-sm text-secondary mt-1">{education.duration}</p>
+          </div>
+        </div>
+        
+        {education.thesisTitle && (
+          <p className="text-text-base italic my-3 text-sm">
+            <strong>Thesis:</strong> {education.thesisTitle}
+          </p>
+        )}
+        
+        <ul className="list-disc list-inside text-text-base space-y-1 text-sm flex-grow">
+          {education.details.map((point, i) => <li key={i}>{point}</li>)}
+        </ul>
+
+        {hasImages && (
+          <button
+            onClick={onViewGallery}
+            className="flex items-center justify-center w-full text-primary font-semibold group-hover:text-primary-dark transition-colors mt-6 pt-4 border-t border-zinc-700/50"
+          >
+            <Camera className="mr-2 h-4 w-4" />
+            View Gallery
+          </button>
+        )}
+      </div>
+    </motion.div>
+  );
+};
+// --- END: components/EducationCard.tsx ---
+
+// --- START: components/ImageLightbox.tsx ---
+const ImageLightbox = ({ images, onClose }) => {
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [onClose]);
+
+  const backdropVariants = {
+    hidden: { opacity: 0 },
+    visible: { opacity: 1 },
+  };
+
+  const modalVariants = {
+    hidden: { opacity: 0, scale: 0.9 },
+    visible: { 
+      opacity: 1, 
+      scale: 1,
+      transition: { duration: 0.3, ease: 'easeOut' }
+    },
+    exit: { 
+      opacity: 0, 
+      scale: 0.9,
+      transition: { duration: 0.2, ease: 'easeIn' }
+    },
+  };
+
+  return (
+    <AnimatePresence>
+      <motion.div
+        className="fixed inset-0 bg-black/80 z-[100] flex items-center justify-center p-4"
+        variants={backdropVariants}
+        initial="hidden"
+        animate="visible"
+        exit="hidden"
+        onClick={onClose}
+      >
+        <motion.div
+          className="bg-surface rounded-lg shadow-2xl max-w-5xl w-full max-h-[90vh] overflow-y-auto p-6 relative"
+          variants={modalVariants}
+          onClick={(e) => e.stopPropagation()}
+        >
+          <button
+            onClick={onClose}
+            className="absolute top-4 right-4 p-2 rounded-full bg-zinc-700/50 hover:bg-zinc-600 text-text-base transition-colors z-10"
+            aria-label="Close image gallery"
+          >
+            <X size={24} />
+          </button>
+          <h2 className="text-2xl font-bold text-center mb-6">Campus Gallery</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {images.map((image, index) => (
+              <motion.div
+                key={index}
+                className="overflow-hidden rounded-md"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+              >
+                <img src={image} alt={`Gallery image ${index + 1}`} className="w-full h-full object-cover aspect-square" />
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+      </motion.div>
+    </AnimatePresence>
+  );
+};
+// --- END: components/ImageLightbox.tsx ---
+
+
+// --- START: pages/Home.tsx ---
+const Home = () => {
+  const featuredProjects = PROJECTS.slice(0, 3);
+  const latestBlogPosts = BLOG_POSTS.slice(0, 3);
+  const featuredAwards = AWARDS.slice(0, 2);
+  const pageVariants = {
+    initial: { opacity: 0, y: 20 },
+    animate: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } },
+    exit: { opacity: 0, y: -20, transition: { duration: 0.3, ease: 'easeIn' } },
+  };
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.3,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { y: 20, opacity: 0 },
+    visible: {
+      y: 0,
+      opacity: 1,
+      transition: { duration: 0.6, ease: "easeOut" }
+    },
+  };
+
+  return (
+    <motion.div
+      variants={pageVariants}
+      initial="initial"
+      animate="animate"
+      exit="exit"
+      className="space-y-20 md:space-y-28"
+    >
+      {/* Hero Section */}
+      <section className="relative h-screen -mt-16 md:-mt-16 -mx-4 sm:-mx-6 lg:-mx-8 flex items-center justify-center text-white overflow-hidden">
+        <video
+          src="https://videos.pexels.com/video-files/3209828/3209828-hd_1920_1080_25fps.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="absolute top-0 left-0 w-full h-full object-cover z-0"
+          style={{ filter: 'brightness(0.4)' }}
+        />
+        <div className="absolute top-0 left-0 w-full h-full bg-black/60 z-10"></div>
+        <motion.div 
+          className="relative z-20 container mx-auto px-4"
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+        >
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+            <motion.div variants={itemVariants} className="text-center md:text-left order-2 md:order-1">
+              <p className="text-lg md:text-xl text-primary font-bold mb-2">
+                {PERSONAL_INFO.title}
+              </p>
+              <h1 className="text-4xl lg:text-6xl font-extrabold text-text-heading mb-6 leading-tight">
+                {PERSONAL_INFO.name}
+              </h1>
+              <div className="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4">
+                <Button to="/research">View My Research</Button>
+                <Button to="/contact" variant="secondary">Contact Me</Button>
+              </div>
+            </motion.div>
+            <motion.div variants={itemVariants} className="flex justify-center order-1 md:order-2">
+              <div className="relative w-56 h-56 lg:w-72 lg:h-72 flex items-center justify-center">
+                <motion.div 
+                    className="absolute inset-0 rounded-full bg-gradient-to-tr from-primary/50 to-primary-dark/50"
+                    animate={{ rotate: 360 }}
+                    transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
+                 />
+                <div className="p-1.5 bg-surface rounded-full shadow-2xl relative">
+                  <img
+                    src="https://i.imgur.com/0HemqBs.jpeg"
+                    alt={PERSONAL_INFO.name}
+                    className="w-52 h-52 lg:w-64 lg:h-64 rounded-full object-cover"
+                  />
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </motion.div>
+      </section>
+      
+      {/* Communication & Outreach Section */}
+       <motion.section variants={containerVariants} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+        <motion.h2 className="text-3xl font-bold text-center mb-12" variants={itemVariants}>Communication & Outreach</motion.h2>
+        <motion.div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 max-w-5xl mx-auto" variants={containerVariants}>
+          {COMMUNICATION_HIGHLIGHTS.map((highlight, index) => (
+            <motion.div key={index} variants={itemVariants} className="bg-surface p-4 rounded-lg flex flex-col items-center justify-center text-center h-full">
+              <div className="flex-shrink-0 w-12 h-12 mb-3 rounded-full flex items-center justify-center bg-primary/10 text-primary">
+                  <highlight.icon size={24} />
+              </div>
+              <p className="font-bold text-text-heading text-lg">{highlight.value}</p>
+              <p className="text-sm text-secondary leading-tight">{highlight.label}</p>
+            </motion.div>
+          ))}
+        </motion.div>
+      </motion.section>
+
+      {/* Featured Projects Section */}
+      <motion.section variants={containerVariants} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+        <motion.h2 className="text-3xl font-bold text-center mb-12" variants={itemVariants}>Featured Projects</motion.h2>
+        <motion.div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8" variants={containerVariants}>
+          {featuredProjects.map((project) => (
+             <motion.div key={project.slug} variants={itemVariants}>
+                <ProjectCard project={project} />
+             </motion.div>
+          ))}
+        </motion.div>
+         <motion.div className="text-center mt-12" variants={itemVariants}>
+           <Link to="/portfolio" className="text-primary hover:text-primary-dark font-semibold text-lg inline-flex items-center group">
+            View All Projects 
+            <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+          </Link>
+        </motion.div>
+      </motion.section>
+      
+      {/* Featured Awards Section */}
+      <motion.section variants={containerVariants} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+        <motion.h2 className="text-3xl font-bold text-center mb-12" variants={itemVariants}>Featured Awards</motion.h2>
+        <motion.div className="grid md:grid-cols-1 lg:grid-cols-2 gap-8 max-w-4xl mx-auto" variants={containerVariants}>
+           {featuredAwards.map((award, index) => (
+            <motion.div key={index} variants={itemVariants}>
+              <AwardCard award={award} />
+            </motion.div>
+          ))}
+        </motion.div>
+        <motion.div className="text-center mt-12" variants={itemVariants}>
+           <Link to="/awards" className="text-primary hover:text-primary-dark font-semibold text-lg inline-flex items-center group">
+            View All Awards
+            <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+          </Link>
+        </motion.div>
+      </motion.section>
+
+      {/* Latest Blog Posts Section */}
+      <motion.section variants={containerVariants} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+        <motion.h2 className="text-3xl font-bold text-center mb-12" variants={itemVariants}>From the Blog</motion.h2>
+        <motion.div className="grid md:grid-cols-1 lg:grid-cols-3 gap-8" variants={containerVariants}>
+           {latestBlogPosts.map((post) => (
+            <motion.div key={post.slug} variants={itemVariants}>
+              <BlogPostPreview post={post} />
+            </motion.div>
+          ))}
+        </motion.div>
+        <motion.div className="text-center mt-12" variants={itemVariants}>
+           <Link to="/blog" className="text-primary hover:text-primary-dark font-semibold text-lg inline-flex items-center group">
+            Read All Posts 
+            <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+          </Link>
+        </motion.div>
+      </motion.section>
+
+      {/* YouTube Channel Section */}
+      <YouTubeChannel />
+      
+      {/* Call to Action Section */}
+      <motion.section 
+        className="bg-surface rounded-lg shadow-xl p-8 md:p-12 text-center"
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.7 }}
+      >
+        <h2 className="text-3xl font-bold mb-4">Let's Work Together</h2>
+        <p className="text-lg text-secondary max-w-2xl mx-auto mb-8">
+          Have a project in mind or just want to connect? I'd love to hear from you.
+        </p>
+        <Button to="/contact">Get in Touch</Button>
+      </motion.section>
+    </motion.div>
+  );
+};
+// --- END: pages/Home.tsx ---
+
+// --- START: pages/About.tsx ---
+const About = () => {
+    const [selectedGallery, setSelectedGallery] = useState(null);
+
+    const itemVariants = {
+        hidden: { y: 20, opacity: 0 },
+        visible: {
+            y: 0,
+            opacity: 1,
+            transition: { duration: 0.6, ease: "easeOut" }
+        },
+    };
+
+    const containerVariants = {
+        hidden: { opacity: 0 },
+        visible: {
+            opacity: 1,
+            transition: { staggerChildren: 0.2 },
+        },
+    };
+    
+    const pageVariants = {
+      initial: { opacity: 0, y: 20 },
+      animate: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } },
+      exit: { opacity: 0, y: -20, transition: { duration: 0.3, ease: 'easeIn' } },
+    };
+
+    const professionalAndTeachingEvents = TIMELINE_EVENTS.filter(
+        event => event.type === 'professional' || event.type === 'teaching'
+    );
+    const leadershipEvents = TIMELINE_EVENTS.filter(
+        event => event.type === 'leadership'
+    );
+
+    return (
+        <motion.div
+            variants={pageVariants}
+            initial="initial"
+            animate="animate"
+            exit="exit"
+            className="space-y-16 md:space-y-24"
+        >
+            <section className="bg-surface rounded-lg shadow-xl p-6 md:p-10">
+                <div className="grid md:grid-cols-3 gap-8 md:gap-12 items-center">
+                    <motion.div
+                        className="md:col-span-1"
+                        initial={{ scale: 0.8, opacity: 0 }}
+                        animate={{ scale: 1, opacity: 1 }}
+                        transition={{ duration: 0.5 }}
+                    >
+                        <img
+                            src="https://i.imgur.com/0HemqBs.jpeg"
+                            alt={PERSONAL_INFO.name}
+                            className="rounded-lg w-full h-auto object-cover shadow-md aspect-[4/5]"
+                        />
+                    </motion.div>
+                    <div className="md:col-span-2">
+                        <h1 className="text-4xl font-bold text-text-heading mb-4">About Me</h1>
+                        <p className="text-lg text-text-base mb-6">
+                            Hello! I'm {PERSONAL_INFO.name}, a {PERSONAL_INFO.title} based in {PERSONAL_INFO.location}.
+                        </p>
+                        <p className="text-lg text-text-base">
+                           {PERSONAL_INFO.bio}
+                        </p>
+                         <motion.div 
+                            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4 mt-8"
+                            variants={containerVariants}
+                            initial="hidden"
+                            animate="visible"
+                        >
+                            {HIGHLIGHTS.map((highlight, index) => (
+                                <motion.div key={index} variants={itemVariants} className="bg-background p-4 rounded-lg flex items-center gap-4">
+                                    <div className="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center bg-primary/10 text-primary">
+                                        <highlight.icon size={20} />
+                                    </div>
+                                    <div>
+                                        <h4 className="font-bold text-text-heading text-sm">{highlight.title}</h4>
+                                        <p className="text-xs text-secondary">{highlight.description}</p>
+                                    </div>
+                                </motion.div>
+                            ))}
+                        </motion.div>
+                    </div>
+                </div>
+            </section>
+
+             <motion.section
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.1 }}
+                variants={containerVariants}
+            >
+                <h2 className="text-3xl font-bold text-center mb-12">Career & Teaching Journey</h2>
+                <ExperienceTimeline events={professionalAndTeachingEvents} />
+            </motion.section>
+
+            <motion.section
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.1 }}
+                variants={containerVariants}
+            >
+                <h2 className="text-3xl font-bold text-center mb-12">Leadership & Volunteering</h2>
+                <ExperienceTimeline events={leadershipEvents} />
+            </motion.section>
+
+            <motion.section
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.3 }}
+                variants={containerVariants}
+            >
+                <h2 className="text-3xl font-bold text-center mb-10">My Skills</h2>
+                <motion.div variants={itemVariants} className="max-w-4xl mx-auto bg-surface p-8 rounded-lg shadow-xl">
+                   <div className="grid md:grid-cols-2 gap-x-8 gap-y-4">
+                        {SKILLS.map(skill => (
+                            <SkillBar key={skill.name} skill={skill} />
+                        ))}
+                    </div>
+                </motion.div>
+            </section>
+
+            <motion.section
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.2 }}
+                variants={containerVariants}
+            >
+                <h2 className="text-3xl font-bold text-center mb-12">Education</h2>
+                <div className="grid grid-cols-1 gap-8 max-w-4xl mx-auto">
+                    {EDUCATION.map((edu, index) => (
+                        <motion.div key={index} variants={itemVariants}>
+                            <EducationCard
+                                education={edu}
+                                onViewGallery={() => edu.images && setSelectedGallery(edu.images)}
+                            />
+                        </motion.div>
+                    ))}
+                </div>
+            </motion.section>
+
+            <motion.section
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.2 }}
+                variants={containerVariants}
+            >
+                <h2 className="text-3xl font-bold text-center mb-12">Online Courses & Certifications</h2>
+                <div className="space-y-8 max-w-4xl mx-auto">
+                    {CERTIFICATIONS.map((cert, index) => (
+                        <motion.div key={index} variants={itemVariants} className="bg-surface p-6 rounded-lg shadow-xl flex gap-6">
+                            <div className="flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center bg-primary text-slate-900 mt-1">
+                                <AwardIcon size={24} />
+                            </div>
+                            <div>
+                                <h3 className="text-xl font-bold text-text-heading">{cert.name}</h3>
+                                <p className="text-md font-semibold text-primary-dark mb-1">{cert.provider}{cert.duration && ` (${cert.duration})`}</p>
+                                {cert.details && <p className="text-text-base mt-2">{cert.details}</p>}
+                            </div>
+                        </motion.div>
+                    ))}
+                </div>
+            </section>
+            
+            {selectedGallery && (
+              <ImageLightbox images={selectedGallery} onClose={() => setSelectedGallery(null)} />
+            )}
+
+        </motion.div>
+    );
+};
+// --- END: pages/About.tsx ---
+
+// --- START: pages/Awards.tsx ---
+const Awards = () => {
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+      },
+    },
+  };
+   const pageVariants = {
+      initial: { opacity: 0, y: 20 },
+      animate: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } },
+      exit: { opacity: 0, y: -20, transition: { duration: 0.3, ease: 'easeIn' } },
+    };
+  const itemVariants = {
+    hidden: { y: 20, opacity: 0 },
+    visible: {
+      y: 0,
+      opacity: 1,
+    },
+  };
+
+  return (
+    <motion.div
+      variants={pageVariants}
+      initial="initial"
+      animate="animate"
+      exit="exit"
+    >
+      <motion.div variants={itemVariants} className="text-center">
+        <h1 className="text-4xl font-bold text-center mb-4">Honors & Awards</h1>
+        <p className="text-lg text-secondary text-center mb-12 max-w-3xl mx-auto">
+          A collection of my professional and academic achievements.
+        </p>
+      </motion.div>
+
+      <motion.div
+        className="grid md:grid-cols-1 lg:grid-cols-2 gap-8"
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+      >
+        {AWARDS.map((award, index) => (
+          <motion.div key={index} variants={itemVariants}>
+            <AwardCard award={award} />
+          </motion.div>
+        ))}
+      </motion.div>
+    </motion.div>
+  );
+};
+// --- END: pages/Awards.tsx ---
+
+// --- START: pages/Blog.tsx ---
+const Blog = () => {
+  const [searchTerm, setSearchTerm] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('All');
+
+  const categories = useMemo(() => {
+    const cats = BLOG_POSTS.map(p => p.category);
+    return ['All', ...Array.from(new Set(cats))];
+  }, []);
+
+  const filteredPosts = useMemo(() => {
+    return BLOG_POSTS.filter(post => {
+      const matchesSearch = post.title.toLowerCase().includes(searchTerm.toLowerCase()) || post.excerpt.toLowerCase().includes(searchTerm.toLowerCase());
+      const matchesCategory = selectedCategory === 'All' || post.category === selectedCategory;
+      return matchesSearch && matchesCategory;
+    });
+  }, [searchTerm, selectedCategory]);
+  
+  const recentPosts = BLOG_POSTS.slice(0, 3);
+ const pageVariants = {
+      initial: { opacity: 0, y: 20 },
+      animate: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } },
+      exit: { opacity: 0, y: -20, transition: { duration: 0.3, ease: 'easeIn' } },
+    };
+  return (
+    <motion.div
+        variants={pageVariants}
+        initial="initial"
+        animate="animate"
+        exit="exit"
+    >
+      <h1 className="text-4xl font-bold text-center mb-4">My Blog</h1>
+      <p className="text-lg text-secondary text-center mb-12 max-w-3xl mx-auto">Thoughts on technology, development, and everything in between.</p>
+      
+      <div className="grid lg:grid-cols-3 gap-8">
+        <main className="lg:col-span-2">
+          <div className="space-y-12">
+            {filteredPosts.length > 0 ? (
+              filteredPosts.map(post => (
+                <BlogPostPreview key={post.slug} post={post} />
+              ))
+            ) : (
+              <div className="text-center py-16 bg-surface rounded-lg shadow-md">
+                <h3 className="text-2xl font-semibold text-text-heading">No posts found</h3>
+                <p className="text-secondary mt-2">Try adjusting your search or filter.</p>
+              </div>
+            )}
+          </div>
+        </main>
+        <aside className="lg:col-span-1 space-y-8">
+          <div className="bg-surface p-6 rounded-lg shadow-lg">
+            <h3 className="text-xl font-bold mb-4">Search</h3>
+            <div className="relative">
+              <input 
+                type="text"
+                placeholder="Search articles..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="w-full pl-10 pr-4 py-2 bg-background border border-zinc-700 rounded-full focus:outline-none focus:ring-2 focus:ring-primary text-text-base placeholder-zinc-500"
+              />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-zinc-500" />
+            </div>
+          </div>
+          
+          <div className="bg-surface p-6 rounded-lg shadow-lg">
+            <h3 className="text-xl font-bold mb-4">Categories</h3>
+            <ul className="space-y-2">
+              {categories.map(category => (
+                <li key={category}>
+                  <button 
+                    onClick={() => setSelectedCategory(category)}
+                    className={`w-full text-left px-2 py-1 rounded transition-colors ${selectedCategory === category ? 'bg-primary/10 text-primary-dark font-semibold' : 'text-secondary hover:bg-zinc-700'}`}
+                  >
+                    {category}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="bg-surface p-6 rounded-lg shadow-lg">
+            <h3 className="text-xl font-bold mb-4">Recent Posts</h3>
+            <ul className="space-y-4">
+              {recentPosts.map(post => (
+                <li key={post.slug}>
+                   <a href={`#/blog/${post.slug}`} className="group">
+                    <p className="font-semibold text-text-heading group-hover:text-primary-dark transition-colors">{post.title}</p>
+                    <p className="text-sm text-secondary">{new Date(post.date).toLocaleDateString()}</p>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </motion.div>
+  );
+};
+// --- END: pages/Blog.tsx ---
+
+
+// --- START: pages/BlogPost.tsx ---
+const BlogPost = () => {
+  const { slug } = useParams();
+  const post = BLOG_POSTS.find(p => p.slug === slug);
+ const pageVariants = {
+      initial: { opacity: 0, y: 20 },
+      animate: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } },
+      exit: { opacity: 0, y: -20, transition: { duration: 0.3, ease: 'easeIn' } },
+    };
+  if (!post) {
+    return (
+      <div className="text-center py-20">
+        <h1 className="text-4xl font-bold mb-4">Post Not Found</h1>
+        <p className="text-lg text-secondary mb-8">Sorry, we couldn't find the blog post you're looking for.</p>
+        <Button to="/blog">Back to Blog</Button>
+      </div>
+    );
+  }
+
+  const shareUrl = window.location.href;
+  const shareTitle = encodeURIComponent(post.title);
+
+  return (
+    <motion.div
+        variants={pageVariants}
+        initial="initial"
+        animate="animate"
+        exit="exit"
+    >
+        <Link to="/blog" className="inline-flex items-center text-primary hover:text-primary-dark font-semibold mb-8 group">
+         <ArrowLeft className="mr-2 h-4 w-4 transition-transform group-hover:-translate-x-1" />
+         Back to Blog
+      </Link>
+      <article className="bg-surface rounded-lg shadow-xl overflow-hidden">
+        <img src={post.featuredImage} alt={post.title} className="w-full h-64 md:h-96 object-cover" />
+        <div className="p-6 md:p-10">
+          <h1 className="text-4xl md:text-5xl font-bold text-text-heading mb-4">{post.title}</h1>
+          <div className="flex flex-wrap items-center text-secondary text-sm mb-8 gap-x-6 gap-y-2">
+            <div className="flex items-center">
+              <User className="h-4 w-4 mr-1.5" />
+              <span>{post.author}</span>
+            </div>
+            <div className="flex items-center">
+              <Calendar className="h-4 w-4 mr-1.5" />
+              <span>{new Date(post.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+            </div>
+             <div className="flex items-center">
+              <Tag className="h-4 w-4 mr-1.5" />
+              <span>{post.category}</span>
+            </div>
+          </div>
+
+          <div 
+            className="prose prose-lg max-w-none text-text-base prose-h3:text-text-heading"
+            dangerouslySetInnerHTML={{ __html: post.content }} 
+          />
+          
+          <div className="mt-10 pt-6 border-t border-zinc-700 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <Share2 className="h-5 w-5 text-secondary" />
+                <span className="font-semibold text-text-heading">Share this post:</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <a href={`https://twitter.com/intent/tweet?url=${shareUrl}&text=${shareTitle}`} target="_blank" rel="noopener noreferrer" className="p-2 rounded-full bg-surface hover:bg-zinc-700 transition-colors">
+                  <Twitter className="h-5 w-5 text-secondary" />
+                </a>
+                 <a href={`https://www.linkedin.com/shareArticle?mini=true&url=${shareUrl}&title=${shareTitle}`} target="_blank" rel="noopener noreferrer" className="p-2 rounded-full bg-surface hover:bg-zinc-700 transition-colors">
+                  <Linkedin className="h-5 w-5 text-secondary" />
+                </a>
+                 <a href={`https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`} target="_blank" rel="noopener noreferrer" className="p-2 rounded-full bg-surface hover:bg-zinc-700 transition-colors">
+                  <Facebook className="h-5 w-5 text-secondary" />
+                </a>
+              </div>
+          </div>
+        </div>
+      </article>
+    </motion.div>
+  );
+};
+// --- END: pages/BlogPost.tsx ---
+
+// --- START: pages/Contact.tsx ---
+const Contact = () => {
+    const [formData, setFormData] = useState({
+        name: '',
+        email: '',
+        subject: '',
+        message: ''
+    });
+    const [status, setStatus] = useState('');
+    const [isLoading, setIsLoading] = useState(false);
+ const pageVariants = {
+      initial: { opacity: 0, y: 20 },
+      animate: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } },
+      exit: { opacity: 0, y: -20, transition: { duration: 0.3, ease: 'easeIn' } },
+    };
+    const handleChange = (e) => {
+        setFormData({
+            ...formData,
+            [e.target.name]: e.target.value
+        });
+    };
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        setIsLoading(true);
+        setStatus('');
+        setTimeout(() => {
+            console.log('Form data submitted:', formData);
+            setStatus('Your message has been sent successfully!');
+            setFormData({ name: '', email: '', subject: '', message: '' });
+            setIsLoading(false);
+            setTimeout(() => setStatus(''), 5000);
+        }, 1500);
+    };
+
+    const containerVariants = {
+      hidden: { opacity: 0 },
+      visible: {
+        opacity: 1,
+        transition: { staggerChildren: 0.2, delayChildren: 0.2 },
+      },
+    };
+
+    const itemVariants = {
+      hidden: { y: 20, opacity: 0 },
+      visible: {
+        y: 0,
+        opacity: 1,
+        transition: { duration: 0.5 },
+      },
+    };
+
+  return (
+    <motion.div
+        variants={pageVariants}
+        initial="initial"
+        animate="animate"
+        exit="exit"
+    >
+        <h1 className="text-4xl font-bold text-center mb-4">Get In Touch</h1>
+        <p className="text-lg text-secondary text-center mb-12 max-w-3xl mx-auto">I'm always open to discussing new projects, creative ideas, or opportunities to be part of an amazing team. Feel free to reach out.</p>
+        
+        <motion.div 
+            className="grid lg:grid-cols-2 gap-12 bg-surface p-8 md:p-12 rounded-lg shadow-xl"
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+        >
+            <motion.div variants={itemVariants}>
+                <h2 className="text-3xl font-bold mb-6">Send me a message</h2>
+                <form onSubmit={handleSubmit} className="space-y-6">
+                    <div>
+                        <label htmlFor="name" className="block text-sm font-medium text-text-heading mb-1">Name</label>
+                        <input type="text" name="name" id="name" required value={formData.name} onChange={handleChange} className="block w-full px-3 py-2 bg-background border border-zinc-700 rounded-md shadow-sm placeholder-zinc-500 focus:outline-none focus:ring-primary focus:border-primary"/>
+                    </div>
+                     <div>
+                        <label htmlFor="email" className="block text-sm font-medium text-text-heading mb-1">Email</label>
+                        <input type="email" name="email" id="email" required value={formData.email} onChange={handleChange} className="block w-full px-3 py-2 bg-background border border-zinc-700 rounded-md shadow-sm placeholder-zinc-500 focus:outline-none focus:ring-primary focus:border-primary"/>
+                    </div>
+                     <div>
+                        <label htmlFor="subject" className="block text-sm font-medium text-text-heading mb-1">Subject</label>
+                        <input type="text" name="subject" id="subject" required value={formData.subject} onChange={handleChange} className="block w-full px-3 py-2 bg-background border border-zinc-700 rounded-md shadow-sm placeholder-zinc-500 focus:outline-none focus:ring-primary focus:border-primary"/>
+                    </div>
+                    <div>
+                        <label htmlFor="message" className="block text-sm font-medium text-text-heading mb-1">Message</label>
+                        <textarea name="message" id="message" rows={4} required value={formData.message} onChange={handleChange} className="block w-full px-3 py-2 bg-background border border-zinc-700 rounded-md shadow-sm placeholder-zinc-500 focus:outline-none focus:ring-primary focus:border-primary"></textarea>
+                    </div>
+                    <div>
+                         <Button type="submit" className="w-full justify-center py-3" isLoading={isLoading} disabled={isLoading}>
+                            Send Message
+                         </Button>
+                    </div>
+                     <AnimatePresence>
+                        {status && (
+                            <motion.p 
+                                initial={{ opacity: 0, y: -10 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={{ opacity: 0, y: 10 }}
+                                className="text-center text-green-300 mt-4 bg-green-500/20 p-3 rounded-md"
+                            >
+                                {status}
+                            </motion.p>
+                        )}
+                    </AnimatePresence>
+                </form>
+            </motion.div>
+            <motion.div variants={itemVariants} className="space-y-8">
+                 <h2 className="text-3xl font-bold">Contact Information</h2>
+                 <div className="space-y-6">
+                    <div className="flex items-start gap-4">
+                        <div className="flex-shrink-0 w-12 h-12 rounded-lg flex items-center justify-center bg-primary/10 text-primary mt-1">
+                            <Mail size={24} />
+                        </div>
+                        <div>
+                            <h3 className="text-xl font-semibold text-text-heading">Email</h3>
+                             {PERSONAL_INFO.emails.map((emailInfo, index) => (
+                                <div key={index} className={index > 0 ? 'mt-2' : ''}>
+                                    <a href={`mailto:${emailInfo.address}`} className="hover:text-primary break-all text-text-base">{emailInfo.address}</a>
+                                    <p className="text-sm text-secondary">{emailInfo.purpose}</p>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                     <div className="flex items-start gap-4">
+                        <div className="flex-shrink-0 w-12 h-12 rounded-lg flex items-center justify-center bg-primary/10 text-primary mt-1">
+                            <MapPin size={24} />
+                        </div>
+                        <div>
+                           <h3 className="text-xl font-semibold text-text-heading">Location</h3>
+                           <p className="text-text-base">{PERSONAL_INFO.location}</p>
+                        </div>
+                    </div>
+                     <div className="flex items-start gap-4">
+                        <div className="flex-shrink-0 w-12 h-12 rounded-lg flex items-center justify-center bg-primary/10 text-primary mt-1">
+                            <Share2 size={24} />
+                        </div>
+                        <div>
+                           <h3 className="text-xl font-semibold text-text-heading mb-3">Follow Me</h3>
+                            <div className="flex space-x-4">
+                                {SOCIAL_LINKS.map(link => (
+                                     <a
+                                        key={link.name}
+                                        href={link.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="p-3 bg-zinc-700 rounded-full text-secondary hover:bg-primary hover:text-slate-900 transition-all duration-300 transform hover:scale-110"
+                                        aria-label={link.name}
+                                    >
+                                        <link.icon className="h-6 w-6" />
+                                    </a>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                 </div>
+                 <div className="pt-8 mt-8 border-t border-zinc-700/50">
+                     <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d233668.3870369263!2d90.27923791347657!3d23.78057325!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755b8b087026b81%3A0x8fa563bbdd5904c2!2sDhaka%2C%20Bangladesh!5e0!3m2!1sen!2sus!4v1698348283921!5m2!1sen!2sus" 
+                        width="100%" 
+                        height="250" 
+                        style={{ border: 0 }} 
+                        allowFullScreen={false} 
+                        loading="lazy" 
+                        referrerPolicy="no-referrer-when-downgrade"
+                        title="Location Map"
+                        className="rounded-lg shadow-md filter grayscale(1) invert(1) brightness(0.8)"
+                    ></iframe>
+                 </div>
+            </motion.div>
+        </motion.div>
+    </motion.div>
+  );
+};
+// --- END: pages/Contact.tsx ---
+
+// --- START: pages/Portfolio.tsx ---
+const Portfolio = () => {
+  const [filter, setFilter] = useState('All');
+
+  const categories = useMemo(() => {
+    const cats = PROJECTS.map(p => p.category);
+    return ['All', ...Array.from(new Set(cats))];
+  }, []);
+
+  const filteredProjects = useMemo(() => {
+    if (filter === 'All') {
+      return PROJECTS;
+    }
+    return PROJECTS.filter(p => p.category === filter);
+  }, [filter]);
+
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+      },
+    },
+  };
+ const pageVariants = {
+      initial: { opacity: 0, y: 20 },
+      animate: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } },
+      exit: { opacity: 0, y: -20, transition: { duration: 0.3, ease: 'easeIn' } },
+    };
+    const itemVariants = {
+    hidden
