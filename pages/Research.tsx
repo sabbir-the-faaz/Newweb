@@ -1,7 +1,3 @@
-
-
-
-
 import React from 'react';
 import { RESEARCH_PROJECTS, PUBLICATIONS } from '../constants.ts';
 // FIX: Import 'Variants' to correctly type the animation variants.
@@ -54,7 +50,9 @@ const Research: React.FC = () => {
         className="space-y-16 md:space-y-24"
     >
         <motion.section
-            variants={itemVariants}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
             className="relative w-full h-80 rounded-lg overflow-hidden shadow-xl flex items-center justify-center text-center p-4"
         >
             <img
@@ -70,9 +68,17 @@ const Research: React.FC = () => {
         </motion.section>
 
       {/* Research Experience Section */}
-      <motion.section variants={containerVariants}>
+      <motion.section 
+        variants={containerVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.1 }}
+      >
         <motion.h2 variants={itemVariants} className="text-3xl font-bold text-center mb-12">Research Experience</motion.h2>
-        <div className="grid md:grid-cols-1 lg:grid-cols-2 gap-8">
+        <motion.div 
+          className="grid md:grid-cols-1 lg:grid-cols-2 gap-8"
+          variants={containerVariants}
+        >
           {RESEARCH_PROJECTS.map((project) => (
             <motion.div 
               key={project.slug} 
@@ -81,11 +87,16 @@ const Research: React.FC = () => {
               <ResearchCard project={project} />
             </motion.div>
           ))}
-        </div>
+        </motion.div>
       </motion.section>
 
       {/* Publications Section */}
-      <motion.section variants={containerVariants}>
+      <motion.section 
+        variants={containerVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.1 }}
+      >
         <motion.h2 variants={itemVariants} className="text-3xl font-bold text-center mb-12">Publications</motion.h2>
         <motion.div variants={itemVariants} className="bg-surface rounded-lg shadow-xl p-6 md:p-8 space-y-8">
           {Object.entries(groupedPublications).map(([type, pubs]) => (
